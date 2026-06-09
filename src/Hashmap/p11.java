@@ -35,11 +35,54 @@ public class p11
        }
        return map1.equals(map2);
    }
+   static void characterFreq(String str){
+       HashMap<Character,Integer> map = new HashMap<>();
+
+       for (int i = 0;i<str.length();i++){
+           char ch = str.charAt(i);
+
+           if (map.containsKey(ch)){
+               map.put(ch,map.get(ch) + 1);
+           }else {
+               map.put(ch,1);
+           }
+       }
+
+       for (Character key : map.keySet()){
+           System.out.println(key + " -> " + map.get(key));
+       }
+   }
+
+   static int uniqueElementString(String str){
+       HashMap<Character,Integer> map = new HashMap<>();
+
+       for (int i = 0;i<str.length();i++){
+           char ch = str.charAt(i);
+
+           if (map.containsKey(ch)){
+               map.put(ch,map.get(ch) + 1);
+           }else {
+               map.put(ch,1);
+           }
+       }
+
+       for (int i = 0;i<str.length();i++){
+           char ch = str.charAt(i);
+           if (map.get(ch) == 1){
+               return map.get(ch);
+           }
+       }
+       return -1;
+   }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter the string : ");
         String str = sc.nextLine();
 
+        System.out.println();
+
+        characterFreq(str);
     }
 }
