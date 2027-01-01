@@ -113,7 +113,5 @@ public class p25
         bringZeroesFront2(arr);
         System.out.println();
         p.print(arr);
-
-        
     }
 }
